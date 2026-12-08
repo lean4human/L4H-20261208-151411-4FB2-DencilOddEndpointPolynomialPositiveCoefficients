@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-151411-4FB2-DencilOddEndpointPolynomialPositiveCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does Dencil’s polynomial $C_n(t)$ satisfy $[t^k]C_n(t)>0$ for every odd integer $n\\ge 3$ and every integer $1\\le k\\le 2n-4$?",
+          "title": "Dencil’s Question on Positive Coefficients of the Odd-Degree Endpoint Polynomial",
+          "value": "Together with the negative constant coefficient in Proposition 12.5, this sign pattern would give an algebraic proof of strict increase of the normalized endpoint polynomial for nonnegative shifts in every odd degree."
+        },
+        "zh": {
+          "statement": "对任意奇整数 $n\\ge 3$ 及任意整数 $1\\le k\\le 2n-4$，Dencil 的多项式 $C_n(t)$ 是否满足 $[t^k]C_n(t)>0$？",
+          "title": "Dencil 关于奇数次端点多项式系数正性的问题",
+          "value": "结合命题 12.5 的负常数项，这一系数符号规律将给出代数证明，说明任意奇数次的归一化端点多项式在非负平移变量上严格递增。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. A. D. Miuran Dencil"
+        ],
+        "locator": "§24, paragraph after Conjecture 24.1 (p. 42). Definitions (12.4)–(12.5) on p. 19, (12.10) on p. 20, and Proposition 12.5 on p. 21.",
+        "path": "README.md",
+        "prior_credit": "Dencil proves the exact normalization, degree, negative constant coefficient, and positive leading coefficient in Proposition 12.5. Proposition 12.6 gives an exact integer certificate for all nonconstant coefficients in odd degrees 3 through 129.",
+        "revision": "64d55987dd203a4afa72984bdd3ff0eebe139ba2",
+        "sha256": "5fbf43c7c691df4ec8e764956821469e9bc42c282f71e3bc970faf17f9134fe8"
+      },
+      "state": "preparing",
+      "target_digest": "cc797586c8a1f57c1069d0dff976e3c7d8915a76bb4a56e4868306ff49be7550"
+    }
+  }
 }
