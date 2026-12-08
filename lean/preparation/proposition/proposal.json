@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "g_0(a)=1,\\qquad g_1(a)=2a,\\qquad\n(m+1)g_{m+1}(a)=2a g_m(a)+(m-1)g_{m-1}(a)\\quad(m\\ge 1).",
+      "id": "mittag-leffler-recurrence",
+      "lean_fragment": "  | 0 => 1\n  | 1 => 2 * Polynomial.X\n  | n + 2 =>\n      Polynomial.C (1 / ((n : ℚ) + 2)) *\n        (2 * Polynomial.X * g (n + 1) + Polynomial.C (n : ℚ) * g n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $h_n(a)=(a)_n/n!$, with $(a)_0=1$ and $(a)_n=\\prod_{i=0}^{n-1}(a+i)$.",
+      "id": "rising-factorial-normalization",
+      "lean_fragment": "  | 0 => 1\n  | n + 1 =>\n      Polynomial.C (1 / ((n : ℚ) + 1)) *\n        (Polynomial.X + Polynomial.C (n : ℚ)) * h n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_n(a)=n^2U^2-2aUV-V^2-2H\\bigl[n^2U-(a+n)V\\bigr],",
+      "id": "endpoint-numerator",
+      "lean_fragment": "  let a := Polynomial.X\n  let u := g n\n  let v := Polynomial.C ((n : ℚ) - 1) * g (n - 1)\n  let nPoly := Polynomial.C (n : ℚ)\n  nPoly ^ 2 * u ^ 2 - 2 * a * u * v - v ^ 2 -\n    2 * h n * (nPoly ^ 2 * u - (a + nPoly) * v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_n(t)=\\frac{B_n(1+t)}{t(1+t)^3}.",
+      "id": "shift-and-exact-division",
+      "lean_fragment": "  let t := Polynomial.X\n  ((B n).comp (1 + t)).divByMonic (t * (1 + t) ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Dencil’s polynomial $C_n(t)$ satisfy $[t^k]C_n(t)>0$ for every odd integer $n\\ge 3$ and every integer $1\\le k\\le 2n-4$?",
+      "id": "positive-degree-coefficients",
+      "lean_fragment": "  ∀ (n k : ℕ), Odd n → 3 ≤ n → 1 ≤ k → k ≤ 2 * n - 4 →\n    0 < (DencilEndpointCoefficients.C n).coeff k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-64d55987dd203a4afa72984bdd3ff0eebe139ba2",
+  "reading": {
+    "en": {
+      "contribution": "The proposition encodes the sign question for the exact normalized quotient and keeps the full range of odd degrees.",
+      "credit": "J. A. D. Miuran Dencil posed the coefficient question in arXiv:2612.04540v1 dated 2 December 2026. Proposition 12.5 establishes exact division, degree, negative constant coefficient and positive leading coefficient. The exact computation in the proof of Proposition 12.6 covers every nonconstant coefficient in the 64 odd degrees from 3 to 129.",
+      "motivation": "Positive nonconstant coefficients would establish strict increase of the normalized endpoint polynomial on the nonnegative real axis for every odd degree.",
+      "statement": "Does Dencil’s polynomial $C_n(t)$ satisfy $[t^k]C_n(t)>0$ for every odd integer $n\\ge 3$ and every integer $1\\le k\\le 2n-4$?",
+      "title": "Dencil’s Question on Positive Coefficients of the Odd-Degree Endpoint Polynomial"
+    },
+    "zh": {
+      "contribution": "命题用精确的多项式商表达系数符号问题，并保留所有允许的奇数次数。",
+      "credit": "J. A. D. Miuran Dencil 在 2026 年 12 月 2 日的 arXiv:2612.04540v1 提出该题。命题 12.5 给出整除性、次数、负常数项和正首项，命题 12.6 的证明以精确整数计算核实 3 至 129 的 64 个奇数次数中的全部非常数项。",
+      "motivation": "若非常数项系数全正，就能证明任意奇数次的归一化端点多项式在非负实轴上严格递增。",
+      "statement": "对任意奇整数 $n\\ge 3$ 及任意整数 $1\\le k\\le 2n-4$，Dencil 的多项式 $C_n(t)$ 是否满足 $[t^k]C_n(t)>0$？",
+      "title": "Dencil 关于奇数次端点多项式系数正性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-151411-4FB2-DencilOddEndpointPolynomialPositiveCoefficients",
+  "review_scope": {
+    "boundary_cases": "The first eligible degree is n = 3. The index range includes k = 1 and the leading degree k = 2n − 4. Proposition 12.5 gives Cₙ(0) < 0, and the index range starts at 1. For eligible n, the natural-number subtractions n − 1 and 2n − 4 agree with integer subtractions.",
+    "correspondence": {
+      "conclusion": "For every eligible n and k, the coefficient [tᵏ]Cₙ(t) is strictly positive.",
+      "correspondence": "The Lean file uses rational polynomial recursion for g and h, the four terms of (12.10) for B, composition at 1+X and exact monic division for C, and Polynomial.coeff for the strict sign test.",
+      "definitions": "Equations (12.4) and (12.5) define g and h. The right-hand side of (12.10) defines Bₙ. Proposition 12.5 gives Cₙ(t) = Bₙ(1+t)/(t(1+t)³).",
+      "hypotheses": "The degree n and the coefficient index k are natural numbers. The degree is odd with n ≥ 3, and the index satisfies 1 ≤ k ≤ 2n − 4. The parameter in the polynomial is an indeterminate. The source formulas produce rational coefficients, whose order agrees with their order after inclusion into the reals.",
+      "reviewer": "site-review-o1ENAAYVOpfOCk_0d3cKyivX4CmQokI2MuiuEbOR-UQ",
+      "scope": "J. A. D. Miuran Dencil posed the coefficient question in arXiv:2612.04540v1 dated 2 December 2026. Proposition 12.5 establishes exact division, degree, negative constant coefficient and positive leading coefficient. The exact computation in the proof of Proposition 12.6 covers every nonconstant coefficient in the 64 odd degrees from 3 to 129. Theorem 23.1 gives the unique endpoint root and the mapping threshold. Conjecture 24.1 compares values of the real polynomial Q across the spatial interval at each fixed parameter.",
+      "source_statement": "The coefficient positivity question for Cₙ in Proposition 12.5 also remains a separate algebraic question. See §24, p. 42, and Propositions 12.5–12.6, pp. 21–22."
+    },
+    "dependencies": "The frozen file uses Mathlib's rational order, polynomial composition, monic division and coefficient extraction. Proposition 12.5 supplies exact divisibility in the source correspondence.",
+    "domains": "The degree n and the coefficient index k are natural numbers. The degree is odd with n ≥ 3, and the index satisfies 1 ≤ k ≤ 2n − 4. The parameter in the polynomial is an indeterminate. The source formulas produce rational coefficients, whose order agrees with their order after inclusion into the reals.",
+    "nonvacuity": "The exact factorization for n = 3 gives C₃(t) = −2/3 + 4t + (8/3)t². Lean verifies the three coefficients, so both eligible indices at n = 3 have explicit positive coefficients.",
+    "preparer": "site-publication-64d55987dd203a4afa72984bdd3ff0eebe139ba2",
+    "reviewer": "site-review-o1ENAAYVOpfOCk_0d3cKyivX4CmQokI2MuiuEbOR-UQ",
+    "source_sha256": "5fbf43c7c691df4ec8e764956821469e9bc42c282f71e3bc970faf17f9134fe8",
+    "target_digest": "cc797586c8a1f57c1069d0dff976e3c7d8915a76bb4a56e4868306ff49be7550"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. A. D. Miuran Dencil"
+    ],
+    "locator": "§24, paragraph after Conjecture 24.1 (p. 42). Definitions (12.4)–(12.5) on p. 19, (12.10) on p. 20, and Proposition 12.5 on p. 21.",
+    "path": "README.md",
+    "prior_credit": "Dencil proves the exact normalization, degree, negative constant coefficient, and positive leading coefficient in Proposition 12.5. Proposition 12.6 gives an exact integer certificate for all nonconstant coefficients in odd degrees 3 through 129.",
+    "revision": "64d55987dd203a4afa72984bdd3ff0eebe139ba2",
+    "sha256": "5fbf43c7c691df4ec8e764956821469e9bc42c282f71e3bc970faf17f9134fe8"
+  },
+  "source_digest": "5fbf43c7c691df4ec8e764956821469e9bc42c282f71e3bc970faf17f9134fe8",
+  "sources": {
+    "README.md": {
+      "sha256": "5fbf43c7c691df4ec8e764956821469e9bc42c282f71e3bc970faf17f9134fe8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Ring.Rat\nimport Mathlib.Algebra.Polynomial.Div\n\n/-- The Mittag–Leffler polynomials from (12.4) and (12.5). -/\nnoncomputable def DencilEndpointCoefficients.g : ℕ → Polynomial ℚ\n  | 0 => 1\n  | 1 => 2 * Polynomial.X\n  | n + 2 =>\n      Polynomial.C (1 / ((n : ℚ) + 2)) *\n        (2 * Polynomial.X * g (n + 1) + Polynomial.C (n : ℚ) * g n)\n\n/-- The rising factorial divided by its index factorial, from (12.4). -/\nnoncomputable def DencilEndpointCoefficients.h : ℕ → Polynomial ℚ\n  | 0 => 1\n  | n + 1 =>\n      Polynomial.C (1 / ((n : ℚ) + 1)) *\n        (Polynomial.X + Polynomial.C (n : ℚ)) * h n\n\n/-- The right-hand side of (12.10), in the parameter a. -/\nnoncomputable def DencilEndpointCoefficients.B (n : ℕ) : Polynomial ℚ :=\n  let a := Polynomial.X\n  let u := g n\n  let v := Polynomial.C ((n : ℚ) - 1) * g (n - 1)\n  let nPoly := Polynomial.C (n : ℚ)\n  nPoly ^ 2 * u ^ 2 - 2 * a * u * v - v ^ 2 -\n    2 * h n * (nPoly ^ 2 * u - (a + nPoly) * v)\n\n/-- Proposition 12.5 shows that this monic division is exact for odd n at least three. -/\nnoncomputable def DencilEndpointCoefficients.C (n : ℕ) : Polynomial ℚ :=\n  let t := Polynomial.X\n  ((B n).comp (1 + t)).divByMonic (t * (1 + t) ^ 3)\n\n/-- Dencil, arXiv:2612.04540v1, Section 24, the question following Conjecture 24.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), Odd n → 3 ≤ n → 1 ≤ k → k ≤ 2 * n - 4 →\n    0 < (DencilEndpointCoefficients.C n).coeff k\n",
+    "state": "preparing",
+    "target_digest": "cc797586c8a1f57c1069d0dff976e3c7d8915a76bb4a56e4868306ff49be7550"
+  },
+  "target_id": "proposition"
+}

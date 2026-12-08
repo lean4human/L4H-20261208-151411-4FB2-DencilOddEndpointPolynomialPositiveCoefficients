@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible degree is n = 3. The index range includes k = 1 and the leading degree k = 2n − 4. Proposition 12.5 gives Cₙ(0) < 0, and the index range starts at 1. For eligible n, the natural-number subtractions n − 1 and 2n − 4 agree with integer subtractions.",
+      "clause": "mittag-leffler-recurrence",
+      "conclusion": "The resulting polynomial is the source g at each index.",
+      "definitions": "Equation (12.5) determines g by the displayed initial values and recurrence. Polynomial.X is the source variable a.",
+      "dependencies": "The frozen file uses Mathlib's rational order, polynomial composition, monic division and coefficient extraction. Proposition 12.5 supplies exact divisibility in the source correspondence.",
+      "hypotheses": "The scalar n + 2 is positive, so multiplying by its rational reciprocal implements the recurrence.",
+      "nonvacuity": "The exact factorization for n = 3 gives C₃(t) = −2/3 + 4t + (8/3)t². Lean verifies the three coefficients, so both eligible indices at n = 3 have explicit positive coefficients.",
+      "quantifiers": "The initial indices are 0 and 1. For every m ≥ 1 in (12.5), use the Lean recurrence with n = m − 1.",
+      "scope_and_credit": "J. A. D. Miuran Dencil posed the coefficient question in arXiv:2612.04540v1 dated 2 December 2026. Proposition 12.5 establishes exact division, degree, negative constant coefficient and positive leading coefficient. The exact computation in the proof of Proposition 12.6 covers every nonconstant coefficient in the 64 odd degrees from 3 to 129.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible degree is n = 3. The index range includes k = 1 and the leading degree k = 2n − 4. Proposition 12.5 gives Cₙ(0) < 0, and the index range starts at 1. For eligible n, the natural-number subtractions n − 1 and 2n − 4 agree with integer subtractions.",
+      "clause": "rising-factorial-normalization",
+      "conclusion": "The Lean recursion gives the source hₙ(a).",
+      "definitions": "The empty product gives h₀ = 1. From (a)ₙ₊₁ = (a+n)(a)ₙ and (n+1)! = (n+1)n!, the update multiplies by (a+n)/(n+1).",
+      "dependencies": "The frozen file uses Mathlib's rational order, polynomial composition, monic division and coefficient extraction. Proposition 12.5 supplies exact divisibility in the source correspondence.",
+      "hypotheses": "The rational scalar n + 1 is nonzero.",
+      "nonvacuity": "The exact factorization for n = 3 gives C₃(t) = −2/3 + 4t + (8/3)t². Lean verifies the three coefficients, so both eligible indices at n = 3 have explicit positive coefficients.",
+      "quantifiers": "Equation (12.4) defines h at every natural index.",
+      "scope_and_credit": "J. A. D. Miuran Dencil posed the coefficient question in arXiv:2612.04540v1 dated 2 December 2026. Proposition 12.5 establishes exact division, degree, negative constant coefficient and positive leading coefficient. The exact computation in the proof of Proposition 12.6 covers every nonconstant coefficient in the 64 odd degrees from 3 to 129.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible degree is n = 3. The index range includes k = 1 and the leading degree k = 2n − 4. Proposition 12.5 gives Cₙ(0) < 0, and the index range starts at 1. For eligible n, the natural-number subtractions n − 1 and 2n − 4 agree with integer subtractions.",
+      "clause": "endpoint-numerator",
+      "conclusion": "Lean B is the Bₙ introduced in §12.1, with all signs and scalar factors preserved.",
+      "definitions": "The bindings reproduce U and V. The factor h n reproduces H. The expression is the right-hand side of (12.10).",
+      "dependencies": "The frozen file uses Mathlib's rational order, polynomial composition, monic division and coefficient extraction. Proposition 12.5 supplies exact divisibility in the source correspondence.",
+      "hypotheses": "In the target range n ≥ 3, n − 1 is the preceding index.",
+      "nonvacuity": "The exact factorization for n = 3 gives C₃(t) = −2/3 + 4t + (8/3)t². Lean verifies the three coefficients, so both eligible indices at n = 3 have explicit positive coefficients.",
+      "quantifiers": "The formula is evaluated for each permissible degree n.",
+      "scope_and_credit": "J. A. D. Miuran Dencil posed the coefficient question in arXiv:2612.04540v1 dated 2 December 2026. Proposition 12.5 establishes exact division, degree, negative constant coefficient and positive leading coefficient. The exact computation in the proof of Proposition 12.6 covers every nonconstant coefficient in the 64 odd degrees from 3 to 129.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible degree is n = 3. The index range includes k = 1 and the leading degree k = 2n − 4. Proposition 12.5 gives Cₙ(0) < 0, and the index range starts at 1. For eligible n, the natural-number subtractions n − 1 and 2n − 4 agree with integer subtractions.",
+      "clause": "shift-and-exact-division",
+      "conclusion": "The quotient extracted by divByMonic is the polynomial Cₙ of Proposition 12.5.",
+      "definitions": "Composition substitutes 1+t for a. The denominator is the monic polynomial t(1+t)³.",
+      "dependencies": "The frozen file uses Mathlib's rational order, polynomial composition, monic division and coefficient extraction. Proposition 12.5 supplies exact divisibility in the source correspondence.",
+      "hypotheses": "Proposition 12.5 gives a³ | Bₙ(a) and Bₙ(1)=0. The factors a³ and a−1 are coprime, so substituting a=1+t yields exact division.",
+      "nonvacuity": "The exact factorization for n = 3 gives C₃(t) = −2/3 + 4t + (8/3)t². Lean verifies the three coefficients, so both eligible indices at n = 3 have explicit positive coefficients.",
+      "quantifiers": "Proposition 12.5 applies to every odd n ≥ 3.",
+      "scope_and_credit": "J. A. D. Miuran Dencil posed the coefficient question in arXiv:2612.04540v1 dated 2 December 2026. Proposition 12.5 establishes exact division, degree, negative constant coefficient and positive leading coefficient. The exact computation in the proof of Proposition 12.6 covers every nonconstant coefficient in the 64 odd degrees from 3 to 129.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible degree is n = 3. The index range includes k = 1 and the leading degree k = 2n − 4. Proposition 12.5 gives Cₙ(0) < 0, and the index range starts at 1. For eligible n, the natural-number subtractions n − 1 and 2n − 4 agree with integer subtractions.",
+      "clause": "positive-degree-coefficients",
+      "conclusion": "Every coefficient in the stated nonconstant degree range is strictly positive in the proposition under review.",
+      "definitions": "The coefficient of tᵏ is exactly Polynomial.coeff k. Proposition 12.5 fixes the degree, and the proof of Proposition 12.6 identifies the finite sign test as strict positivity of every nonconstant coefficient.",
+      "dependencies": "The frozen file uses Mathlib's rational order, polynomial composition, monic division and coefficient extraction. Proposition 12.5 supplies exact divisibility in the source correspondence.",
+      "hypotheses": "Odd n, n ≥ 3 and both degree bounds on k are retained. The bound n ≤ 129 belongs to the finite certificate.",
+      "nonvacuity": "The exact factorization for n = 3 gives C₃(t) = −2/3 + 4t + (8/3)t². Lean verifies the three coefficients, so both eligible indices at n = 3 have explicit positive coefficients.",
+      "quantifiers": "The degree n and the coefficient index k are natural numbers. The degree is odd with n ≥ 3, and the index satisfies 1 ≤ k ≤ 2n − 4. The parameter in the polynomial is an indeterminate. The source formulas produce rational coefficients, whose order agrees with their order after inclusion into the reals.",
+      "scope_and_credit": "J. A. D. Miuran Dencil posed the coefficient question in arXiv:2612.04540v1 dated 2 December 2026. Proposition 12.5 establishes exact division, degree, negative constant coefficient and positive leading coefficient. The exact computation in the proof of Proposition 12.6 covers every nonconstant coefficient in the 64 odd degrees from 3 to 129.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e320de9c43c2cbe8e048e9f00bdb110b809e2cfaf6a890afe9d9bb36418d07f",
+  "repository": "lean4human/L4H-20261208-151411-4FB2-DencilOddEndpointPolynomialPositiveCoefficients",
+  "reviewer_operation": "site-review-o1ENAAYVOpfOCk_0d3cKyivX4CmQokI2MuiuEbOR-UQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target implement the chain from (12.4)–(12.5) to (12.10) and Proposition 12.5. The definition and finite sign test in Proposition 12.6 identify which signs the paragraph following Conjecture 24.1 asks about. The English and Chinese wording and the final quantifiers in Lean agree on the odd-degree range, the nonconstant index range, and strict positivity.",
+  "source_digest": "5fbf43c7c691df4ec8e764956821469e9bc42c282f71e3bc970faf17f9134fe8",
+  "target_id": "proposition"
+}
